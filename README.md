@@ -1,138 +1,33 @@
 # GalMorphAI
-### Framework reproducible de visión computacional para la detección y clasificación de barras y anillos en galaxias mediante IA agéntica
 
-## Descripción del proyecto
+GalMorphAI es un proyecto del Equipo 38 de la Maestría en Inteligencia Artificial del Tecnológico de Monterrey. Usa imágenes astronómicas y aprendizaje automático para priorizar galaxias candidatas con barras o anillos y facilitar su revisión visual. La aplicación a datos del Observatorio Vera C. Rubin (LSST) es una línea futura.
 
-**GalMorphAI** es un proyecto de investigación orientado al desarrollo de un framework reproducible para la detección y clasificación automática de estructuras morfológicas en galaxias, con énfasis en **barras (bars)** y **anillos (rings)**, utilizando técnicas de Visión Computacional, Aprendizaje Profundo e Inteligencia Artificial Agéntica.
+## Cómo ejecutar el flujo
 
-El proyecto busca integrar un flujo completo que abarque desde la adquisición de datos astronómicos provenientes de catálogos públicos, su procesamiento y análisis, hasta el entrenamiento, evaluación y explicación de modelos de inteligencia artificial capaces de asistir en la clasificación morfológica de galaxias.
-
-Como innovación, GalMorphAI incorpora una arquitectura basada en agentes inteligentes que coordina las diferentes etapas del proceso científico, facilitando la automatización, reproducibilidad y escalabilidad del análisis de grandes volúmenes de datos, considerando la futura explotación científica de observatorios de nueva generación como el **Vera C. Rubin Observatory (LSST)**.
-
----
-
-# Objetivo
-
-Desarrollar un framework modular y reproducible que permita:
-
-- Detectar automáticamente barras y anillos en galaxias.
-- Integrar modelos de Deep Learning especializados en morfología galáctica.
-- Automatizar el procesamiento de imágenes astronómicas mediante agentes inteligentes.
-- Facilitar la experimentación y comparación de modelos de IA.
-- Generar una base tecnológica extensible para futuras investigaciones en astronomía computacional.
-
----
-
-# Integrantes
-
-| Nombre | Matrrícula | Rol |
-|----------|------|----------|
-| Valente Cortés Aceves  | A01796958 | En definición |
-|Rogelio Geovanni Licona Hernández  | A01797149 | En definición |
-| Francisco Vázquez Martínez | A017970809 | En definición |
-
----
-# Roles sugeridos
-
-- Desarrollo de IA y Machine Learning 
-- Procesamiento de datos astronómicos y visión computacional 
-- Arquitectura del framework e IA Agéntica
----
-
-# Estructura del repositorio
-
-```
-GalMorphAI/
-├── README.md              # Documentación principal del proyecto
-├── LICENSE                # Licencia del proyecto
-├── CITATION.cff           # Información para citar el proyecto
-├── CONTRIBUTING.md        # Guía para colaboradores
-
-├── configs/               # Archivos de configuración de experimentos
-
-├── data/                  # Datos (catálogos, imágenes y metadatos)
-
-├── docs/                  # Documentación técnica y científica
-
-├── notebooks/             # Análisis exploratorios y prototipos
-
-├── src/
-│   └── galmorphai/        # Código fuente del framework
-
-├── scripts/               # Scripts de automatización
-
-├── apps/                  # Aplicaciones e interfaces
-
-├── models/                # Modelos entrenados y checkpoints
-
-├── outputs/               # Resultados de experimentos
-
-├── tests/                 # Pruebas unitarias e integración
-
-└── .github/               # Configuración de GitHub Actions, templates y workflows
+```bash
+git clone https://github.com/A01797089/GalMorphAI.git
+cd GalMorphAI
 ```
 
----
+Abre los notebooks en Google Colab o Jupyter. Los notebooks principales de anillos traen sus celdas de instalación. Ejecuta primero las definiciones y pruebas sintéticas. Para trabajar con datos reales, usa una cuenta autorizada en Google Cloud Storage (GCS) y configura las rutas de tu entorno.
 
-# Flujo general del proyecto
+| Etapa | Punto de entrada | Entradas y resultados |
+| --- | --- | --- |
+| Piloto de anillos | [Preprocesamiento corregido](notebooks/01_preprocesamiento_corregido.ipynb) | Diez objetos para revisar descarga, FITS y etiquetas. |
+| Catálogo completo | [Preprocesamiento](notebooks/01_preprocesamiento_catalogo_completo.ipynb) · [Guía](docs/guias/GUIA_CATALOGO_COMPLETO.md) | Catálogo limpio, recortes FITS grz, validación WCS y manifiestos. Revisa el primer lote antes de activar la corrida completa. |
+| Características | [Extracción](notebooks/02_feature_engineering.ipynb) · [Guía](docs/guias/GUIA_FEATURE_ENGINEERING.md) | Checkpoint de preprocesamiento → CSV y JSON de descriptores y control de calidad. |
+| Modelado de anillos | [Comparación individual](notebooks/03_modelado.ipynb) · [Guía](docs/guias/GUIA_MODELADO.md) · [Ensambles](notebooks/semana7/Ensambles_Galaxias_Anillos.ipynb) | CSV y JSON de características de la misma corrida. Los ensambles reutilizan el archivo de partición `split.csv`. |
+| Modelado de barras | [CNN](notebooks/barras/V2_Clasificacion_Galaxias_Barras_CNN.ipynb) · [Modelos alternativos](notebooks/barras/Modelos_Alternativos_Galaxias_Barras.ipynb) · [Ensambles](notebooks/barras/Ensambles_Galaxias_Barras.ipynb) | Catálogo, FITS, características y artefactos del modelo. Ajusta las rutas de entrada de cada notebook. |
+| Revisión científica | [Medir barras](notebooks/barras/Medir_Barras.ipynb) · [Explorar MaNGA](notebooks/revision/Manga2_Equipo38.ipynb) | Inspección de casos y mediciones para revisión humana. |
 
-```
-Catálogos Astronómicos
-          │
-          ▼
- Descarga de imágenes
-          │
-          ▼
- Preprocesamiento
-          │
-          ▼
- Extracción de características
-          │
-          ▼
- Modelos de Deep Learning
-          │
-          ▼
- Clasificación de barras y anillos
-          │
-          ▼
- Explicabilidad y evaluación
-          │
-          ▼
- Resultados científicos
-```
+Consulta la [guía de reproducción y resultados](docs/reproduccion.md) para localizar los datos, entender el alcance de las métricas y ejecutar las validaciones locales.
 
----
+## Difusión
 
-# Tecnologías utilizadas
+- [Artículo](docs/difusion/articulo_Equipo38.pdf) y [resumen ejecutivo](docs/difusion/resumen_ejecutivo_Equipo38.pdf).
+- [Póster](docs/difusion/GalMorphAI_poster_una_hoja.pdf), [fuentes editables para Overleaf](docs/difusion/poster-overleaf/) y [presentación](docs/difusion/GalMorphAI_presentacion_revisada.pptx).
+- [Infografía de medición de barras](docs/difusion/GalMorphAI_funcionamiento_Medir_Barras.pdf) y [manual visual de MaNGA](docs/difusion/Infografia_Manual_Manga2_Equipo38.pdf).
 
-- Python
-- PyTorch
-- TIMM
-- Zoobot
-- Astropy
-- NumPy
-- Pandas
-- OpenCV
-- Scikit-learn
-- Jupyter Notebook
-- Git & GitHub
+## Equipo y licencia
 
----
-
-# Estado del proyecto
-
-🚧 En desarrollo
-
-Este repositorio corresponde a la primera versión del framework **GalMorphAI**, cuyo objetivo es establecer una base modular y reproducible para la detección automática de estructuras morfológicas en galaxias. El diseño está pensado para facilitar la incorporación de nuevos modelos, agentes inteligentes y conjuntos de datos en futuras etapas del proyecto.
-
----
-
-# Licencia
-
-Este proyecto se distribuye bajo la licencia especificada en el archivo **LICENSE**.
-
----
-
-# Citas
-
-Si este proyecto contribuye a una publicación de investigación cientifica, por favor considera citarlo utilizando la información incluida en **CITATION.cff**.
+Valente Cortés Aceves, Rogelio Geovanni Licona Hernández y Francisco Vázquez Martínez. Consulta [CITATION.cff](CITATION.cff) para citar el repositorio y [LICENSE](LICENSE) para la licencia del código.

@@ -1,0 +1,14 @@
+{
+  "fecha_entrega": "2026-10-15",
+  "piloto_reutilizado": "01_preprocesamiento_corregido.ipynb",
+  "piloto_sha256": "59fd75a35165d7c83a16e5d61937e610f649ddaff00f62afbf0338830d0b2fc9",
+  "configuracion_heredada": {
+    "capa": "ls-dr10",
+    "bandas": "grz",
+    "tamano": 256,
+    "escala": 0.262,
+    "columna_etiqueta": "anillos"
+  },
+  "gcp_consultado": false,
+  "descargas_galaxias": 0
+}

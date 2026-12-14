@@ -1,0 +1,127 @@
+{
+  "modelo_elegido": "MLP",
+  "top2": [
+    "MLP",
+    "SVM"
+  ],
+  "parametros_finales": {
+    "model__learning_rate_init": 0.0001,
+    "model__hidden_layer_sizes": [
+      64
+    ],
+    "model__alpha": 0.001,
+    "model__activation": "relu"
+  },
+  "justificacion": "Se elige MLP por AP media CV=0.5866, frente a SVM=0.5607. F1 CV a umbral 0.5=0.5118; sensibilidad=0.4312; ajuste medio/fold=15.019s; inferencia media/fold=0.013s. Red neuronal individual; no lineal, poco interpretable y sensible a convergencia. Se prioriza el ranking de candidatos con anillo; se acepta esta limitación de interpretación/coste. Las diferencias de CV son descriptivas, no prueba de significación. Revisar alertas de convergencia antes de entregar.",
+  "cv_average_precision": {
+    "MLP": 0.5626972166681523,
+    "SVM": 0.5607040988586689,
+    "RegresionLogistica": 0.5478388359067671,
+    "KNN": 0.48786379879170527,
+    "ViT_B16": 0.46241625296347805,
+    "CNN_ResNet18": 0.44079657013128315,
+    "ArbolDecision": 0.4198941018734016,
+    "GaussianNB": 0.29982141392798806
+  },
+  "umbral": 0.30999999999999994,
+  "f1_oof_para_umbral": 0.5835748792270531,
+  "metricas_test": {
+    "average_precision": 0.5889975289730689,
+    "roc_auc": 0.8394041440105453,
+    "balanced_accuracy": 0.7436459878068875,
+    "precision": 0.5021834061135371,
+    "recall": 0.6845238095238095,
+    "f1": 0.5793450881612091,
+    "confusion_matrix": [
+      [
+        928,
+        228
+      ],
+      [
+        106,
+        230
+      ]
+    ],
+    "prevalencia_positiva": 0.225201072386059
+  },
+  "por_tipo": [
+    {
+      "codigo": 0,
+      "tipo": "ninguno",
+      "n_test": 1156,
+      "fraccion_clasificada_con_anillo": 0.1972318339100346
+    },
+    {
+      "codigo": 2,
+      "tipo": "nuclear",
+      "n_test": 24,
+      "fraccion_clasificada_con_anillo": 0.4166666666666667
+    },
+    {
+      "codigo": 4,
+      "tipo": "interno",
+      "n_test": 151,
+      "fraccion_clasificada_con_anillo": 0.6887417218543046
+    },
+    {
+      "codigo": 8,
+      "tipo": "externo",
+      "n_test": 38,
+      "fraccion_clasificada_con_anillo": 0.8947368421052632
+    },
+    {
+      "codigo": 12,
+      "tipo": "interno+externo",
+      "n_test": 69,
+      "fraccion_clasificada_con_anillo": 0.7971014492753623
+    },
+    {
+      "codigo": 16,
+      "tipo": "parcial",
+      "n_test": 54,
+      "fraccion_clasificada_con_anillo": 0.5
+    }
+  ],
+  "n_train": 5968,
+  "n_test": 1492,
+  "folds": 5,
+  "final_fit_seconds": 18.54028931100038,
+  "test_predict_seconds": 0.012433746000169776,
+  "test_previamente_inspeccionado": true,
+  "vision": {
+    "recipe": {
+      "version": "1.0.0",
+      "bands": "grz",
+      "source": "NORMALIZED",
+      "size": 224,
+      "percentiles": [
+        1,
+        99
+      ],
+      "normalization": "ImageNet mean/std sobre canales grz (no RGB físico)",
+      "cnn": "ResNet18_Weights.IMAGENET1K_V1",
+      "vit": "ViT_B_16_Weights.IMAGENET1K_V1",
+      "cnn_dim": 512,
+      "vit_dim": 768,
+      "training": "backbone congelado; cabeza logística binaria ajustada por CV",
+      "torch": "2.11.0+cu130",
+      "torchvision": "0.26.0+cu130",
+      "weights_sha256": {
+        "CNN_ResNet18": "f37072fd47e89c5e827621c5baffa7500819f7896bbacec160b1a16c560e07ec",
+        "ViT_B16": "c867db91d3e12c6cbadabb610d73c24a546bf82d8c03a9fea34f43a712ddb0e9"
+      }
+    },
+    "cache_id": "fc32b91a06f88ac864fe211c",
+    "device": "cuda",
+    "objects": 7460,
+    "uncached_objects": 7460,
+    "backbone_seconds": {
+      "CNN_ResNet18": 17.811179989006234,
+      "ViT_B16": 112.4489893919951
+    },
+    "wall_seconds": 10379.010398892999,
+    "nota_tiempos": "Backbones medidos sólo para objetos no cacheados; no comparar con tiempos de cabeza como si fueran end-to-end."
+  },
+  "nota": "CV reutilizada para selección y ajuste: optimista. Test sólo es independiente si no fue inspeccionado en iteraciones anteriores; scores no necesariamente calibrados.",
+  "sesgos": "Split por objeto, no espacial; exclusiones QC y desbalance por subtipo limitan conclusiones."
+}

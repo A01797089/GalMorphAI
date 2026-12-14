@@ -1,0 +1,12 @@
+cff-version: 1.2.0
+message: "Si utilizas este software, cita el proyecto GalMorphAI."
+title: GalMorphAI
+type: software
+authors:
+  - family-names: Cortés Aceves
+    given-names: Valente
+  - family-names: Licona Hernández
+    given-names: Rogelio Geovanni
+  - family-names: Vázquez Martínez
+    given-names: Francisco
+repository-code: https://github.com/A01797089/GalMorphAI
